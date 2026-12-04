@@ -1,18 +1,45 @@
-# 数据(大文件,不提交)
-data/
-datasets/
-video/
+# 原始视频、裁图、切分数据与备份
+/video/
+/data/
+/datasets/
+/backups/
+/.data-build-*/
+/.datasets-build-*/
 
 # 训练输出与模型权重
-runs/
+/runs/
 *.pt
+*.pth
 *.onnx
+*.onnx.data
+*.engine
+
+# 本地检查报告、裁剪对比图
+/review/
+
+# AutoDL 上传包及配套校验文件
+*.tar.gz
+*.tar.gz.sha256
 
 # Python 缓存
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# 本地 Python 环境与日志
+.venv/
+venv/
+*.egg-info/
+*.log
 
 # 系统文件
 .DS_Store
 *.swp
+*.swo
+*~

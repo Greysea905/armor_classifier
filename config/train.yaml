@@ -1,18 +1,18 @@
-model: yolo11n-cls.pt   # 分类预训练模型(数字识别简单任务,nano 够)
+# armor-gray-letterbox64-v1: 无随机增强的训练/验证/部署对齐基线
+model: yolo11n-cls.pt
+classes: ["3", "4", "sentry"]
+imgsz: 64               # 输入必须为原始 26×32 灰度小板 ROI,适配器执行 Letterbox
+name: armor_small_letterbox64
 
-# 基本项
-imgsz: 64               # 数字小图 20×28,缩到 64
-epochs: 50              # 分类收敛快,50 轮够
-patience: 15             # 验证集 15 轮无提升就早停(防过拟合)
-batch: 128              # 小图,batch 可大
-device: 0               # AutoDL GPU
-name: digit             # 输出到 runs/digit/
-save_period: 5          # 每 5 轮存一个检查点
-amp: False              # 关闭 AMP,跳过下载 yolo26n.pt 做 AMP 检查(避免 GitHub 503)
+epochs: 50
+patience: 15
+batch: 128
+device: 0
+workers: 4
+seed: 0
+save_period: 5
+amp: False
 
-# 数据增强(分类比检测轻;数字类尤其要小心翻转)
-fliplr: 0.0             # 禁止水平翻转(数字 2/5 翻转会变形,6↔9 混淆)
-flipud: 0.0             # 禁止上下翻转
-hsv_h: 0.0              # 灰度图无色调,增强无意义
-hsv_s: 0.0              # 灰度图无饱和度
-hsv_v: 0.1              # 保留亮度微调(光照鲁棒)
+# 自定义适配器完整替换默认 transform。
+# 不执行 RandomResizedCrop/CenterCrop/翻转/RandAugment/随机擦除/颜色增强。
+# 如需新增增强,必须在原始灰度 ROI 上实现,验证与测试保持确定性。

@@ -1,0 +1,11 @@
+{
+  "source_project": "/home/niki/Greysea/RMV27/autoaim-armor-27",
+  "protocol": "armor-gray-letterbox64-v1",
+  "all_small_plates": true,
+  "files": {
+    "tools/classifier_preprocess.py": "2b1f484e752d14b5ba61721a8398218245794abbc44b70f7be62efbcf378a641",
+    "tools/classifier_training.py": "5dd99b3537bcded967909a67a6bc7f1349f966e91d89c4271324e517d3c8943f",
+    "detect/src/ArmorClassifier.cpp": "bbc5929f6162f809abc44220f64cbc21614d59f307ee0afef1f11e2a58194502",
+    "armor/src/ArmorPipeline.cpp": "6c365910c0818ca2cc649425e183df869e212bb1f4e7adc88648cddfbb630644"
+  }
+}

@@ -1,0 +1,4 @@
+ultralytics==8.4.160
+PyYAML>=6.0
+onnx>=1.12
+onnxruntime>=1.16
